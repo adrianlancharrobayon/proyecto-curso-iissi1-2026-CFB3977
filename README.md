@@ -1,6 +1,6 @@
 # Tienda de videojuegos digitales
 
-## Miembros del grupo L6-Grupo-1 (sustituir)
+## Miembros del grupo L6-Grupo-1
 
 1. Lancharro Bayón, Adrián
 2. Ortega Moyano, Guillermo
@@ -8,8 +8,6 @@
 4. Garrido Enríquez, Juan Luis
 
 ## 1. Introducción al problema
-
-- Descripción del problema para poner en contexto el proyecto, incluyendo información sobre los clientes y usuarios, la situación actual, problemas, expectativas, etc. Se valorará la presencia de información multimedia (fotos, gráficos, documentos escaneados, etc.).
 
 En una época en la que el formato físico está perdiendo fuerza frente al digital, hemos decidido crear una página en la cual la venta de videojuegos online sea lo más sencilla posible y así facilitar a nuestros usuarios la compra de videojuegos.
 
@@ -89,7 +87,7 @@ quiero poder añadir y crear nuevos usuarios
 para que queden registrados en el listado.
 
 **Prueba de aceptación**
-- Debe haber un botón llamado "Añadir Nuevo Usuario". Al pulsarlo, se debe abrir una ventana emergente pidiendo: email y contraseña. Al rellenar los datos y pulsar el botón "Guardar", debe aparecer una notificación verde indicando "Usuario creado con éxito". 
+- Debe haber un botón llamado "Añadir Nuevo Usuario". Al pulsarlo, se debe abrir una ventana emergente pidiendo: email, contraseña y tipo de usuario (cliente o administrador del sistema). Según el tipo, pedirá también el nombre y, si es cliente, la edad. Al rellenar los datos y pulsar el botón "Guardar", debe aparecer una notificación verde indicando "Usuario creado con éxito". 
 
 #### R.F.01.3 Edición de usuarios
 Como administrador del sistema 
@@ -131,7 +129,7 @@ quiero añadir las nuevas devoluciones
 para que queden registradas en el listado.
 
 **Prueba de aceptación**
-- En el panel del Cliente, dentro de sus pedidos, habrá un botón "Solicitar Devolución". Al pulsarlo, aparecerá un formulario donde el cliente debe escribir el motivo y adjuntar capturas si es necesario. Al pulsar "Enviar Solicitud", el estado del pedido pasará a "Devolución Pendiente".
+- En el panel del Cliente, dentro de sus pedidos, habrá un botón "Solicitar Devolución". Al pulsarlo, aparecerá un formulario donde el cliente debe escribir el motivo. Al pulsar "Enviar Solicitud", la devolución quedará en estado "Pendiente".
 - El Administrador, desde su panel de devoluciones, verá aparecer esta nueva solicitud automáticamente en el listado para poder gestionarla.
 
 #### R.F.02.3 Edición de devoluciones
@@ -153,7 +151,7 @@ quiero borrar las devoluciones no efectuadas
 para que no aparezca en el listado.
 
 **Prueba de aceptación**
-- Para las devoluciones marcadas como "Rechazadas" o canceladas por el cliente, el Administrador tendrá un botón de "Eliminar registro".
+- Para las devoluciones marcadas como "Rechazadas", el Administrador tendrá un botón de "Eliminar registro".
 - Al pulsarlo, saltará una confirmación "¿Desea borrar este registro de devolución?". Al aceptar, la fila desaparecerá del listado principal para limpiar la vista.
 
 #### R.F.03.1 Listado de pedidos
@@ -165,7 +163,7 @@ para poder gestionar mis compras.
  
 
 **Prueba de aceptación**
-- El Cliente tendrá un icono de perfil en la cabecera de la web. Al desplegarlo y pulsar en "Mis Pedidos", se abrirá una pantalla con el historial de compras (pedidos) mostrando productos,importe,cantidad y fecha.
+- El Cliente tendrá un icono de perfil en la cabecera de la web. Al desplegarlo y pulsar en "Mis Pedidos", se abrirá una pantalla con el historial de compras (pedidos) mostrando productos, importe y fecha.
 - Si el cliente nunca ha comprado nada, en lugar de la tabla debe aparecer un mensaje: "Aún no tienes pedidos" y un botón grande que diga "Ir a la tienda".
 
 
@@ -180,18 +178,7 @@ para hacer una compra.
 - En el Carrito de compra, al pulsar el botón "Finalizar Compra", el usuario pasará a una pantalla de pasarela de pago. Tras introducir sus datos y pulsar "Pagar", si el pago es correcto, será redirigido a una pantalla de "¡Gracias por tu compra!" y se generará la factura.
 - Se deben aplicar las reglas de negocio R.N.01. Si el carrito incluye un juego PEGI 18 y la edad del cliente indica que es menor de edad, el botón "Pagar" se desactivará y saldrá un aviso: "No tienes edad suficiente para comprar uno de los artículos".
 
-#### R.F.03.3 Edición de pedidos
-Como cliente 
-
-quiero poder editar mis pedidos
-
-para gestionar mis compras.
-
-**Prueba de aceptación**
-- Si el pedido está en estado "Procesando" (antes de entregar la clave digital), el cliente puede entrar al detalle del pedido y pulsar un botón "Modificar método de pago" si el pago anterior falló.
-- Si la clave del juego ya ha sido entregada, los botones de edición deben desaparecer de la pantalla del cliente, dejando solo la opción de solicitar devolución.
-
-#### R.F.03.4 Borrado de pedidos
+#### R.F.03.3 Borrado de pedidos
 Como cliente
 
 quiero poder borrar mis pedidos
@@ -234,7 +221,7 @@ para que los usuarios los encuentren fácilmente.
 
 **Prueba de aceptación**
 - En el catálogo del administrador, al pulsar sobre un juego, se abrirá su ficha editable. Debe haber un desplegable para "Género" (Acción, RPG, Deportes) y otro para "Plataforma" (PC, PS5, Xbox).
-- Al modificar el precio para hacer una rebaja y pulsar "Guardar", el cambio debe verse reflejado inmediatamente en la página principal (tienda) de los usuarios, mostrando el precio anterior tachado.
+- Al modificar el precio para hacer una rebaja y pulsar "Guardar", el cambio debe verse reflejado inmediatamente en la página principal (tienda) de los usuarios, mostrando el nuevo precio rebajado.
 
 #### R.F.04.4 Borrado de productos
 Como administrador del sistema
@@ -255,7 +242,7 @@ quiero acceder a mi listado de suscripciones activas y disponibles
 para satisfacer mis necesidades.
  
 **Prueba de aceptación**
-- En el panel del Cliente habrá una sección "Mi Suscripción". Al entrar, debe mostrar una tarjeta con el estado actual ("Activa"/"Inactiva") y la fecha de la próxima renovación. 
+- En el panel del Cliente habrá una sección "Mi Suscripción". Al entrar, debe mostrar una tarjeta con el estado actual ("Activa"/"Inactiva", según la fecha actual esté entre la fecha de inicio y la fecha de fin) y la fecha de fin, que es la próxima renovación salvo que la suscripción haya sido cancelada. 
 - Si no está suscrito, se le mostrará una pantalla de ventas detallando los beneficios de ser suscriptor.
 
 #### R.F.05.2 Creación de suscripciones
@@ -277,8 +264,8 @@ quiero poder modificar mi plan de suscripción
 para satisfacer mis necesidades.
 
 **Prueba de aceptación**
-- Dentro de "Mi Suscripción", debe existir un botón de "Gestionar Método de Pago". Al pulsarlo, debe permitir cambiar la tarjeta de crédito asociada a la suscripción. 
-- Al guardar la nueva tarjeta, el sistema debe confirmar que los próximos cobros anuales se realizarán en ese nuevo método. 
+- Dentro de "Mi Suscripción", debe existir un botón de "Gestionar Método de Pago". Al pulsarlo, debe permitir cambiar el método de pago. Este se gestiona en la pasarela de pago externa. 
+- Al guardar el nuevo método de pago, el sistema debe confirmar que los próximos cobros anuales se realizarán en ese nuevo método. 
 
 #### R.F.05.4 Borrado de suscripciones
 Como cliente
@@ -289,7 +276,7 @@ para dejar de tener acceso a los servicios que ofrece una vez ya no los consider
 
 **Prueba de aceptación**
 - En la parte inferior de la pantalla "Mi Suscripción", debe haber un botón sutil que diga "Cancelar mi suscripción". Al pulsarlo, debe salir una pantalla intentando retener al usuario mostrando lo que se va a perder. 
-- Si el usuario pulsa en "Sí, cancelar de todas formas", el estado pasará a "Cancelada", pero la pantalla debe indicarle claramente que podrá seguir disfrutando de sus beneficios hasta que termine el periodo anual que ya pagó.
+- Si el usuario pulsa en "Sí, cancelar de todas formas", la suscripción dejará de renovarse y su fecha de fin pasará a ser el final del periodo anual ya pagado. La pantalla debe indicarle claramente que podrá seguir disfrutando de sus beneficios hasta esa fecha.
 
 #### 4.1.1. Requisitos de información
 
@@ -300,7 +287,7 @@ quiero la siguiente información sobre usuarios:
 
 Email, contraseña y fecha de alta. Además, un usuario cliente tiene nombre y edad, y un usuario administrador del sistema tiene nombre.
 
-Un usuario puede ser un cliente o un administrador del sistema.
+Todo usuario es un cliente o un administrador del sistema.
 Un usuario cliente está asociado a varios pedidos.
 Un usuario cliente puede estar asociado a una suscripción.
 
@@ -325,6 +312,7 @@ Una devolución está asociada a un pedido.
 **Prueba de aceptación**
 - Al consultar una devolución, el sistema muestra motivo, fecha de solicitud y estado.
 - Toda devolución está asociada a un único pedido; no puede existir una devolución sin pedido.
+- Un pedido tiene como máximo una devolución asociada.
 - El estado de la devolución es coherente con la fecha de compra del pedido: queda rechazada si han pasado más de 7 días. Se aplica la regla de negocio R.N.03.
 
 ##### R.I.03. Información de pedidos
@@ -334,24 +322,27 @@ quiero la siguiente información sobre pedidos:
 
 Importe total y fecha de compra.
 
-N pedidos están asociados a m productos
+Cada producto del pedido se registra en una línea de pedido, con su precio unitario.
+
 **Prueba de aceptación**
 - Al consultar un pedido, el sistema muestra importe total y la fecha.
 - El importe total es siempre mayor que 0. Se aplica la regla de negocio R.N.02.
 - Un pedido puede incluir varios productos, y un mismo producto puede aparecer en varios pedidos.
-- El importe total coincide con la suma de los precios de los productos del pedido por su cantidad.
+- Cada pedido pertenece a un único cliente.
+- El importe total coincide con la suma de los precios unitarios de sus líneas de pedido.
 
 ##### R.I.04. Información de productos
 Como cliente
 
 quiero la siguiente información sobre productos:
 
-Precio unitario, cantidad, PEGI, tipo, género, nombre, plataforma.
+Precio unitario, PEGI, tipo, género, nombre, plataforma.
 
 **Prueba de aceptación**
 - Al consultar un producto, el sistema muestra precio, PEGI, tipo, género, nombre y plataforma.
 - El precio es un valor numérico mayor que 0 expresado en euros.
 - El PEGI es uno de los valores admitidos (0, 3, 7, 12, 16 o 18) y se usa para aplicar la restricción de edad. Se aplica la regla de negocio R.N.01.
+- El tipo de producto es "videojuego" o "DLC".
 
 ##### R.I.05. Información de suscripciones
 Como cliente
@@ -362,6 +353,7 @@ Precio, fecha de inicio, fecha de fin.
 
 **Prueba de aceptación**
 - Al consultar una suscripción, el sistema muestra precio, fecha de inicio y fecha de fin.
+- El precio de la suscripción es de 50€ al año.
 - La fecha de fin no es anterior a la fecha de inicio.
 - Una suscripción pertenece a un único usuario.
 
@@ -390,7 +382,7 @@ No se pueden devolver productos de tipo DLC.
 ### 4.2. Mapa de historias de usuario (opcional)
 
 ### 4.3. Requisitos no funcionales (opcional)
-#### R.N.F.1.1 Rendimiento de la lista de usuarios
+#### R.NF.1.1 Rendimiento de la lista de usuarios
 Como administrador del sistema
 
 quiero que los usuarios nuevos aparezcan automáticamente en el listado
@@ -410,7 +402,7 @@ para saber qué devoluciones se han aceptado o rechazado durante el periodo.
 **Prueba de aceptación:**
 - Al registrarse una devolución, el sistema comprueba automáticamente la fecha de compra del pedido.
 - Si han pasado más de 7 días desde la compra, la devolución se rechaza automáticamente. Se aplica la regla de negocio R.N.03.
-- Si no han pasado más de 7 días, la devolución queda en estado “pendiente de revisión manual” y aparece en el listado del administrador.
+- Si no han pasado más de 7 días, la devolución queda en estado “Pendiente” hasta su revisión manual y aparece en el listado del administrador.
 
 #### R.NF.3.1 Rapidez y seguridad del pago
 Como cliente
@@ -442,9 +434,9 @@ quiero que la cancelación de mi suscripción sea fiable
 para no pagar de manera involuntaria una suscripción.
 
 **Prueba de aceptación:**
-- Una vez que el cliente confirma la cancelación, el estado de la suscripción pasa a “cancelada” en el sistema antes de que se ejecute cualquier cobro posterior.
-- Antes de cada cobro automático, el sistema comprueba que la suscripción sigue activa y, si está cancelada, no cobra.
-- El estado actualizado se refleja en el listado de usuarios y en el de suscripciones del cliente.
+- Una vez que el cliente confirma la cancelación, la fecha de fin de la suscripción queda fijada al final del periodo ya pagado, antes de que se ejecute cualquier cobro posterior.
+- Antes de cada cobro automático, el sistema comprueba que la suscripción sigue renovándose y, si fue cancelada, no cobra.
+- La nueva fecha de fin se refleja en el listado de suscripciones del cliente.
 
 -- fin entregable 1 --
 
@@ -454,7 +446,7 @@ para no pagar de manera involuntaria una suscripción.
 
 ![Diagrama de Tienda de Videojuegos](images/TiendaVideojuegos.drawio.svg)
 
-- con restricciones.
+- Restricciones incluidas: generalización de Usuario en Cliente y Administrador del sistema con {completa, disjunta}; multiplicidades de todas las asociaciones; enumeraciones TipoPEGI y TipoProducto; y reglas de negocio R.N.01 a R.N.07 enlazadas a sus clases.
 
 ### 5.2. Escenarios de prueba
 
@@ -465,7 +457,7 @@ para no pagar de manera involuntaria una suscripción.
 | Requisito | Usuario | Cliente | Admin. | Pedido | Producto | Devolución | Suscripción | TipoProducto | TipoPEGI | Gen. Usuario | Compra | Contiene | Pedido–Devol. | Cliente–Susc. | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 |
 |:----------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | R.F.01.1 | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-| R.F.01.2 | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |
+| R.F.01.2 | X | X | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   | X |   |   |   |
 | R.F.01.3 | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
 | R.F.01.4 | X |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
 | R.F.02.1 |   | X |   | X |   | X |   |   |   |   | X |   | X |   |   |   |   |   |   |   |   |
@@ -475,7 +467,6 @@ para no pagar de manera involuntaria una suscripción.
 | R.F.03.1 |   | X |   | X | X |   |   |   |   |   | X | X |   |   |   |   |   |   |   |   |   |
 | R.F.03.2 |   | X |   | X | X |   | X |   | X |   | X | X |   | X | X | X |   |   | X | X |   |
 | R.F.03.3 |   | X |   | X |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |
-| R.F.03.4 |   | X |   | X |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   |   |
 | R.F.04.1 |   |   |   |   | X |   |   | X | X |   |   |   |   |   |   |   |   |   |   |   |   |
 | R.F.04.2 |   |   |   |   | X |   |   | X | X |   |   |   |   |   |   |   |   |   |   |   |   |
 | R.F.04.3 |   |   |   |   | X |   |   | X |   |   |   |   |   |   |   |   |   |   |   |   |   |
@@ -486,7 +477,7 @@ para no pagar de manera involuntaria una suscripción.
 | R.F.05.4 |   | X |   |   |   |   | X |   |   |   |   |   |   | X |   |   |   |   | X |   |   |
 | R.I.01 | X | X | X | X |   |   | X |   |   | X | X |   |   | X |   |   |   | X |   |   |   |
 | R.I.02 |   |   |   | X |   | X |   |   |   |   |   |   | X |   |   |   | X |   |   |   |   |
-| R.I.03 |   |   |   | X | X |   |   |   |   |   |   | X |   |   |   | X |   |   |   |   |   |
+| R.I.03 |   | X |   | X | X |   |   |   |   |   | X | X |   |   |   | X |   |   |   |   |   |
 | R.I.04 |   |   |   |   | X |   |   | X | X |   |   |   |   |   | X |   |   |   |   |   |   |
 | R.I.05 |   | X |   |   |   |   | X |   |   |   |   |   |   | X |   |   |   |   |   |   |   |
 | R.N.01 |   | X |   | X | X |   |   |   | X |   | X | X |   |   | X |   |   |   |   |   |   |
