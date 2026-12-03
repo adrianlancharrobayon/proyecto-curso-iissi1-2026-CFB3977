@@ -446,8 +446,6 @@ para no pagar de manera involuntaria una suscripción.
 
 ![Diagrama de Tienda de Videojuegos](images/TiendaVideojuegos.drawio.svg)
 
-- Restricciones incluidas: generalización de Usuario en Cliente y Administrador del sistema con {completa, disjunta}; multiplicidades de todas las asociaciones; enumeraciones TipoPEGI y TipoProducto; y reglas de negocio R.N.01 a R.N.07 enlazadas a sus clases.
-
 ### 5.2. Escenarios de prueba
 
 - con descripción textual y diagrama de objetos UML.
