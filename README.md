@@ -381,6 +381,16 @@ No se pueden devolver productos de tipo DLC.
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
+El mapa se organiza en cinco actividades principales. Cada actividad agrupa las acciones que necesita realizar el usuario.
+
+| Actividad | Historias de usuario |
+|:--|:--|
+| Gestionar usuarios | Listar usuarios, registrar usuarios, modificar datos y eliminar usuarios. |
+| Gestionar productos | Consultar el catalogo, publicar juegos, modificar sus datos y dar de baja productos. |
+| Comprar videojuegos | Consultar productos, añadir productos al pedido, comprobar la edad, pagar y consultar pedidos. |
+| Gestionar devoluciones | Solicitar una devolucion, consultar su estado, aprobarla o rechazarla y borrar las rechazadas. |
+| Gestionar suscripciones | Consultar la suscripcion, contratarla, cambiar el metodo de pago y cancelar la renovacion. |
+
 ### 4.3. Requisitos no funcionales (opcional)
 #### R.NF.1.1 Rendimiento de la lista de usuarios
 Como administrador del sistema
@@ -448,7 +458,132 @@ para no pagar de manera involuntaria una suscripción.
 
 ### 5.2. Escenarios de prueba
 
-- con descripción textual y diagrama de objetos UML.
+Los siguientes escenarios comprueban las reglas más importantes del sistema. Los diagramas representan objetos de ejemplo y sus relaciones.
+
+#### Escenario 1. Compra de un cliente adulto con suscripción activa
+
+**Situación:** Ana tiene 25 años y una suscripción activa. Compra un videojuego PEGI 18 por 59,99 €. La compra se permite y el precio guardado en la línea del pedido es 47,99 € después de aplicar el 20 % de descuento.
+
+```mermaid
+classDiagram
+    class u1["u1: Usuario"] {
+      id = 1
+      email = ana@tienda.com
+    }
+    class c1["c1: Cliente"] {
+      id = 1
+      nombre = Ana Garcia
+      edad = 25
+    }
+    class s1["s1: Suscripcion"] {
+      precio = 50.00
+      activa = true
+    }
+    class pe1["pe1: Producto"] {
+      nombre = Shadow Warrior
+      pegi = 18
+      precio = 59.99
+    }
+    class p1["p1: Pedido"] {
+      id = 1
+    }
+    class lp1["lp1: LineaPedido"] {
+      cantidad = 1
+      precioUnitario = 47.99
+    }
+    u1 --> c1 : usuarioId
+    c1 --> s1 : tiene
+    c1 --> p1 : realiza
+    p1 --> lp1 : contiene
+    lp1 --> pe1 : producto
+```
+
+**Resultado esperado:** el pedido se guarda y la línea contiene el precio con el descuento.
+
+#### Escenario 2. Un cliente menor intenta comprar un producto PEGI 18
+
+**Situación:** Marta tiene 16 años. Intenta crear un pedido con el producto `Shadow Warrior`, que tiene PEGI 18. El procedimiento `crear_pedido` intenta guardar el pedido y su primera línea dentro de una transacción.
+
+```mermaid
+classDiagram
+    class c3["c3: Cliente"] {
+      id = 3
+      nombre = Marta Ruiz
+      edad = 16
+    }
+    class p4["p4: Pedido"] {
+      id = 4
+    }
+    class lp4["lp4: LineaPedido"] {
+      cantidad = 1
+    }
+    class pe2["pe2: Producto"] {
+      nombre = Puzzle Kids
+      pegi = 3
+    }
+    class pe1["pe1: Producto"] {
+      nombre = Shadow Warrior
+      pegi = 18
+    }
+    c3 --> p4 : realiza
+    p4 --> lp4 : ya contiene
+    lp4 --> pe2 : producto permitido
+    p4 ..> pe1 : intenta anadir
+```
+
+**Resultado esperado:** el `TRIGGER` de `LineaPedido` lanza un error y la transacción deshace también la creación del pedido. No queda guardado un pedido sin líneas.
+
+#### Escenario 3. Solicitud de devolución dentro de los siete días
+
+**Situación:** Ana solicita la devolución de un pedido realizado hace dos días. El pedido no contiene productos de tipo DLC.
+
+```mermaid
+classDiagram
+    class c1["c1: Cliente"] {
+      nombre = Ana Garcia
+    }
+    class p1["p1: Pedido"] {
+      fechaCompra = hace 2 dias
+    }
+    class d1["d1: Devolucion"] {
+      motivo = El juego no funciona
+      estado = Pendiente
+    }
+    c1 --> p1 : realiza
+    p1 --> d1 : tiene
+```
+
+**Resultado esperado:** la devolución se registra con estado `Pendiente`. El administrador podrá aprobarla o rechazarla.
+
+#### Escenario 4. Solicitud de devolución después de siete días
+
+**Situación:** Ana solicita la devolución de un pedido realizado hace quince días. El pedido no contiene DLC.
+
+```mermaid
+classDiagram
+    class p2["p2: Pedido"] {
+      fechaCompra = hace 15 dias
+    }
+    class d2["d2: Devolucion"] {
+      fechaSolicitud = hoy
+      estado = Rechazada
+    }
+    p2 --> d2 : tiene
+```
+
+**Resultado esperado:** el `TRIGGER` registra la devolución como `Rechazada` y establece la fecha de confirmación automáticamente.
+
+#### Escenario 5. Solicitud de devolución de un pedido con DLC
+
+**Situación:** un cliente intenta devolver un pedido que contiene un producto cuyo tipo es `DLC`.
+
+**Resultado esperado:** el `TRIGGER` impide crear la devolución y muestra un mensaje indicando que no se pueden devolver pedidos que contengan DLC.
+
+#### Escenario 6. Límite mensual de pedidos
+
+**Situación:** un cliente intenta crear un pedido cuando ya ha realizado diez pedidos durante el mismo mes.
+
+**Resultado esperado:** el `TRIGGER` `limitar_pedidos_mes` impide crear el siguiente pedido.
 
 ## 6. Matrices de trazabilidad
 
@@ -491,40 +626,82 @@ para no pagar de manera involuntaria una suscripción.
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Se han obtenido las siguientes relaciones al transformar el modelo conceptual. Se utiliza la misma notación de los laboratorios: `!` indica clave primaria, `@` indica clave ajena y `#` indica clave única.
 
-### 7.1.  Justificación de la estrategia de transformación de jerarquías
+```text
+Usuario(!id, #email, contrasena, fechaAlta)
+Cliente(!id, @usuarioId, nombre, edad)
+Administrador(!id, @usuarioId, nombre)
+Producto(!id, precioUnitario, pegi, tipoProducto, genero, nombre, plataforma, activo)
+Pedido(!id, @clienteId, fechaCompra)
+LineaPedido(!id, #(@pedidoId, @productoId), precioUnitario, cantidad)
+Suscripcion(!id, @clienteId, precio, fechaInicio, fechaFin, cancelada)
+Devolucion(!id, @pedidoId, motivo, fechaSolicitud, fechaConfirmacion, estado)
+```
 
-- si se identificaron jerarquías en el MC.
+**Claves y restricciones principales:**
+
+- `Usuario.id`, `Cliente.id`, `Administrador.id`, `Producto.id`, `Pedido.id`, `LineaPedido.id`, `Suscripcion.id` y `Devolucion.id` son claves primarias.
+- `Usuario.email` es único.
+- `Cliente.usuarioId` y `Administrador.usuarioId` son claves ajenas y únicas. Un usuario no puede aparecer dos veces en el mismo subtipo.
+- `Pedido.clienteId` referencia al cliente que realizó el pedido.
+- `LineaPedido.pedidoId` y `LineaPedido.productoId` son claves ajenas. La pareja es única, por lo que un producto no se repite en dos líneas del mismo pedido.
+- `Suscripcion.clienteId` es una clave ajena y única: un cliente puede tener como máximo una suscripción.
+- `Devolucion.pedidoId` es una clave ajena y única: un pedido puede tener como máximo una devolución.
+
+El importe de un pedido no se guarda en `Pedido`, ya que se obtiene sumando `precioUnitario * cantidad` de sus líneas. Así no se almacena dos veces el mismo dato y se evita que el importe guardado quede desactualizado.
+
+Los valores permitidos de `pegi` y `tipoProducto` se controlan mediante `CHECK`. De esta forma no hace falta crear tablas para los dos enumerados del diagrama.
+
+### 7.1. Justificación de la estrategia de transformación de jerarquías
+
+En el modelo conceptual existe una jerarquía entre `Usuario`, `Cliente` y `Administrador del sistema`. La jerarquía es **completa y disjunta**: todo usuario debe ser cliente o administrador, y nunca puede ser ambos a la vez.
+
+Se ha elegido la estrategia de crear una tabla para la clase general (`Usuario`) y una tabla para cada subtipo (`Cliente` y `Administrador`). Es la misma estrategia que aparece en el Laboratorio 2 para transformar la generalización de `Usuario`, `Cliente` y `Empleado`.
+
+Los datos comunes (`email`, `contrasena` y `fechaAlta`) se guardan en `Usuario`. Los datos propios de cada subtipo se guardan en su tabla. `usuarioId` relaciona cada subtipo con `Usuario` y tiene una restricción `UNIQUE`.
+
+La disyunción se comprueba con dos `TRIGGER`: uno impide insertar como cliente un usuario que ya sea administrador y el otro impide insertar como administrador un usuario que ya sea cliente. Los procedimientos `registrar_cliente` y `registrar_administrador` crean el usuario y su subtipo en una misma operación.
+
+La participación completa se debe respetar utilizando esos procedimientos para registrar usuarios. Una inserción manual directa en `Usuario` podría dejar temporalmente un usuario sin subtipo; por eso, para dar de alta usuarios se deben utilizar los procedimientos indicados.
+
+La longitud mínima de la contraseña sí se comprueba con `CHAR_LENGTH`, igual que en el Laboratorio 2. El cifrado de la contraseña no se realiza en estos scripts porque no se ha trabajado en los laboratorios adjuntos; en una aplicación real la contraseña debe cifrarse antes de enviarla a la base de datos.
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+### 8. Matriz de trazabilidad MC/SQL
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+La siguiente matriz relaciona las tablas, restricciones y `TRIGGER` de SQL con las entidades y reglas de negocio del modelo conceptual.
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+| Elemento SQL | Usuario | Cliente | Administrador | Producto | Pedido | LineaPedido | Suscripcion | Devolucion | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| TABLA Usuario | X | | | | | | | | | | | X | | | |
+| TABLA Cliente | X | X | | | | | | | X | | | | | | |
+| TABLA Administrador | X | | X | | | | | | | | | | | | |
+| TABLA Producto | | | | X | | | | | X | X | | | | | X |
+| TABLA Pedido | | X | | | X | | | | | X | X | | | X | |
+| TABLA LineaPedido | | | | X | X | X | | | X | X | | | X | | X |
+| TABLA Suscripcion | | X | | | | | X | | | | | | X | | |
+| TABLA Devolucion | | | | | X | | | X | | | X | | | | X |
+| TRIG comprobar_cliente_no_administrador | X | X | X | | | | | | | | | | | | |
+| TRIG comprobar_administrador_no_cliente | X | X | X | | | | | | | | | | | | |
+| TRIG limitar_pedidos_mes y limitar_pedidos_mes_update | | X | | | X | | | | | | | | | X | |
+| TRIG comprobar_linea_pedido | | X | | X | X | X | X | | X | X | | | X | | |
+| TRIG evitar_pedido_sin_lineas | | | | | X | X | | | | X | | | | | |
+| TRIG comprobar_devolucion | | | | X | X | X | | X | | | X | | | | X |
+| TRIG actualizar_devolucion | | | | | X | | | X | | | X | | | | |
+| PROC registrar_cliente / registrar_administrador | X | X | X | | | | | | | | | X | | | |
+| PROC crear_pedido / borrar_pedido | | X | | X | X | X | | | X | X | | | X | X | |
+| PROC solicitar_devolucion / gestionar_devolucion / borrar_devolucion_rechazada | | | | X | X | X | | X | | | X | | | | X |
+| PROC crear_suscripcion / cancelar_suscripcion | | X | | | | | X | | | | | | X | | |
+| PROC dar_de_baja_producto | | | | X | | | | | | | | | | | |
+| CHECK email y contraseña | X | | | | | | | | | | | X | | | |
+| CHECK precio, PEGI y tipo de producto | | | | X | | | | | X | X | | | | | X |
+| CHECK cantidad y precio de línea | | | | | | X | | | | X | | | | | |
+| CHECK fechas y precio de suscripción | | X | | | | | X | | | | | | X | | |
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias
-
-
-
 
 
 
