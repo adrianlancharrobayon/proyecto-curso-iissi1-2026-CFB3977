@@ -73,8 +73,7 @@ CREATE TABLE Producto (
         CHECK (tipoProducto IN ('videojuego', 'DLC')),
     genero VARCHAR(100) NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    plataforma VARCHAR(100) NOT NULL,
-    activo BOOLEAN NOT NULL DEFAULT TRUE
+    plataforma VARCHAR(100) NOT NULL
 ) ENGINE=InnoDB;
 
 -- -------------------------------------------------------------
