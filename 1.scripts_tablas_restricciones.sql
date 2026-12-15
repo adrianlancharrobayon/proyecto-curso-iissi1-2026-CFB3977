@@ -73,7 +73,8 @@ CREATE TABLE Producto (
         CHECK (tipoProducto IN ('videojuego', 'DLC')),
     genero VARCHAR(100) NOT NULL,
     nombre VARCHAR(255) NOT NULL,
-    plataforma VARCHAR(100) NOT NULL
+    plataforma VARCHAR(100) NOT NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE
 ) ENGINE=InnoDB;
 
 -- -------------------------------------------------------------
@@ -123,6 +124,7 @@ CREATE TABLE Suscripcion (
         CHECK (precio = 50.00),
     fechaInicio DATE NOT NULL,
     fechaFin DATE NOT NULL,
+    cancelada BOOLEAN NOT NULL DEFAULT FALSE,
     CHECK (fechaFin >= fechaInicio),
     FOREIGN KEY (clienteId) REFERENCES Cliente(id)
         ON DELETE CASCADE

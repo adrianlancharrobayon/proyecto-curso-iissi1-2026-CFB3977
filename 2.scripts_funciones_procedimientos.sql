@@ -231,6 +231,31 @@ BEGIN
 END//
 
 -- -------------------------------------------------------------
+-- Procedimiento: dar_de_baja_producto
+-- El producto deja de aparecer en el catalogo, pero se conservan
+-- las lineas de pedidos antiguos.
+-- -------------------------------------------------------------
+CREATE PROCEDURE dar_de_baja_producto(IN p_productoId INT)
+BEGIN
+    DECLARE v_total INT DEFAULT 0;
+
+    SELECT COUNT(*) INTO v_total
+    FROM Producto
+    WHERE id = p_productoId;
+
+    IF v_total = 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El producto indicado no existe.';
+    END IF;
+
+    UPDATE Producto
+    SET activo = FALSE
+    WHERE id = p_productoId;
+
+    SELECT 'Producto dado de baja' AS resultado;
+END//
+
+-- -------------------------------------------------------------
 -- Procedimiento: borrar_devolucion_rechazada
 -- Solo permite eliminar devoluciones cuyo estado sea Rechazada.
 -- -------------------------------------------------------------
