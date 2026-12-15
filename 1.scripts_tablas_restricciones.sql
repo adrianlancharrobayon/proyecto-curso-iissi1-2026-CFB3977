@@ -123,7 +123,6 @@ CREATE TABLE Suscripcion (
         CHECK (precio = 50.00),
     fechaInicio DATE NOT NULL,
     fechaFin DATE NOT NULL,
-    cancelada BOOLEAN NOT NULL DEFAULT FALSE,
     CHECK (fechaFin >= fechaInicio),
     FOREIGN KEY (clienteId) REFERENCES Cliente(id)
         ON DELETE CASCADE
